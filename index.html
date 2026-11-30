@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="Find your quiet place in the woods. Discover thoughtful cabin stays at Stillwood Retreats.">
+  <title>Stillwood — Find your quiet place</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Stillwood home">
+      <span class="brand-mark" aria-hidden="true">s</span>
+      <span>stillwood</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#stays">Our stays</a>
+      <a href="#story">Our story</a>
+      <a href="#footer">Contact</a>
+    </nav>
+    <a class="header-cta" href="#stays">Explore cabins <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img
+        class="hero-image"
+        src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=2200&q=85"
+        alt="A secluded cabin tucked among evergreen trees"
+      >
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow hero-eyebrow"><span></span> A slower kind of getaway</p>
+        <h1>Find your<br><em>quiet place.</em></h1>
+        <p class="hero-description">Thoughtful cabins, tucked into nature.<br>Room to breathe, space to reconnect.</p>
+        <a class="button button-light" href="#stays">Discover our cabins <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-note">
+        <span class="note-line"></span>
+        <span>Made for mornings that last a little longer.</span>
+      </div>
+      <div class="hero-count">01 <span>—</span> 03</div>
+    </section>
+
+    <section class="intro section-wrap" id="story">
+      <div class="intro-label">
+        <span class="eyebrow">A little off the map</span>
+        <span class="section-number">01 / THE FEELING</span>
+      </div>
+      <div class="intro-copy">
+        <h2>More nature.<br><em>Less everything.</em></h2>
+        <div class="intro-detail">
+          <p>Somewhere between the trees and the quiet, you remember what it feels like to just be. Our handpicked cabins make space for the good stuff: slow coffee, long walks, and no plans at all.</p>
+          <a class="text-link" href="#stays">Find your cabin <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stays section-wrap" id="stays">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">A place to land</p>
+          <h2>Our <em>cabins</em></h2>
+        </div>
+        <p class="heading-aside">Each one a little different.<br>Every one a world away.</p>
+      </div>
+
+      <div class="cabin-grid">
+        <article class="cabin-card">
+          <a href="#booking" class="cabin-image-link" data-cabin="The Fern House" aria-label="Book The Fern House">
+            <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1000&q=85" alt="Woodland cabin surrounded by tall trees" loading="lazy">
+            <span class="image-tag">WOODLAND · OREGON</span>
+            <span class="image-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="cabin-info">
+            <div class="cabin-title-row">
+              <h3>The Fern House</h3>
+              <span class="rating">★ 4.98 <span>(42)</span></span>
+            </div>
+            <p class="cabin-description">A warm, cedar hideaway with a forest-facing soaking tub and room for two to truly unplug.</p>
+            <div class="cabin-bottom">
+              <p><strong>$240</strong> <span>/ night</span></p>
+              <button class="book-link" type="button" data-book="The Fern House">Book this cabin <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cabin-card">
+          <a href="#booking" class="cabin-image-link" data-cabin="Alder A-frame" aria-label="Book Alder A-frame">
+            <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=85" alt="Modern A-frame cabin in a snowy forest" loading="lazy">
+            <span class="image-tag">MOUNTAIN · COLORADO</span>
+            <span class="image-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="cabin-info">
+            <div class="cabin-title-row">
+              <h3>Alder A-frame</h3>
+              <span class="rating">★ 4.96 <span>(31)</span></span>
+            </div>
+            <p class="cabin-description">Big windows, bigger mountain views. Your own little perch above the everyday.</p>
+            <div class="cabin-bottom">
+              <p><strong>$285</strong> <span>/ night</span></p>
+              <button class="book-link" type="button" data-book="Alder A-frame">Book this cabin <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cabin-card">
+          <a href="#booking" class="cabin-image-link" data-cabin="The Stillwater" aria-label="Book The Stillwater">
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85" alt="Quiet cabin by a mountain lake" loading="lazy">
+            <span class="image-tag">LAKESIDE · MONTANA</span>
+            <span class="image-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="cabin-info">
+            <div class="cabin-title-row">
+              <h3>The Stillwater</h3>
+              <span class="rating">★ 4.99 <span>(56)</span></span>
+            </div>
+            <p class="cabin-description">A lakeside escape for early swims, fireside evenings, and everything in between.</p>
+            <div class="cabin-bottom">
+              <p><strong>$320</strong> <span>/ night</span></p>
+              <button class="book-link" type="button" data-book="The Stillwater">Book this cabin <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <p class="eyebrow">A note from the woods</p>
+      <blockquote>“The best kind of luxury<br>is <em>having nowhere else to be.</em>”</blockquote>
+      <span class="quote-signature">— The Stillwood philosophy</span>
+    </section>
+
+    <section class="newsletter section-wrap">
+      <div>
+        <p class="eyebrow">A little quiet in your inbox</p>
+        <h2>Good things grow<br><em>slowly.</em></h2>
+      </div>
+      <form class="newsletter-form" id="newsletter-form">
+        <label for="newsletter-email">Occasional notes from the woods. No noise.</label>
+        <div class="email-field">
+          <input type="email" id="newsletter-email" placeholder="Your email address" required>
+          <button type="submit" aria-label="Subscribe">↗</button>
+        </div>
+        <p class="form-message" id="newsletter-message" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <a class="brand footer-brand" href="#">
+      <span class="brand-mark" aria-hidden="true">s</span>
+      <span>stillwood</span>
+    </a>
+    <p>Cabins for a slower kind of living.</p>
+    <div class="footer-right">
+      <span>© 2025
