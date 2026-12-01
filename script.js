@@ -4,10 +4,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const selectedCabin = document.querySelector("#selected-cabin");
   const bookingForm = document.querySelector("#booking-form");
   const bookingMessage = document.querySelector("#booking-message");
+  const bookingSubmit = bookingForm.querySelector('button[type="submit"]');
+  const originalSubmitLabel = bookingSubmit.textContent.trim();
   const checkIn = document.querySelector("#check-in");
   const checkOut = document.querySelector("#check-out");
   const toast = document.querySelector(".toast");
+  const formspreeEndpoint = "https://formspree.io/f/xjywqdjl";
   let toastTimer;
+  let isSubmittingBooking = false;
 
   const localDateValue = (date) => {
     const offsetDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
@@ -80,9 +84,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (checkOut.value && checkOut.value <= checkIn.value) checkOut.value = "";
   });
 
-  // Booking requests are confirmed in-page; connect this handler to a booking backend when available.
-  bookingForm.addEventListener("submit", (event) => {
+  // Submit booking details to Formspree without leaving the dialog or reloading the page.
+  bookingForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (isSubmittingBooking) return;
     if (!bookingForm.reportValidity()) return;
     if (checkOut.value <= checkIn.value) {
       checkOut.setCustomValidity("Check-out must be after check-in.");
@@ -90,13 +95,49 @@ document.addEventListener("DOMContentLoaded", () => {
       checkOut.setCustomValidity("");
       return;
     }
-    const guestName = bookingForm.elements.name.value.trim();
-    const cabinName = selectedCabin.textContent;
-    bookingMessage.textContent = `Thank you, ${guestName}. Your request for ${cabinName} is ready — our team will be in touch.`;
-    showToast("Your Stillwood stay request is ready.");
-    bookingForm.reset();
-    checkIn.min = today;
-    checkOut.min = today;
+
+    isSubmittingBooking = true;
+    bookingSubmit.disabled = true;
+    bookingSubmit.textContent = "Sending request…";
+    bookingMessage.textContent = "Sending your request…";
+
+    try {
+      const formData = new FormData(bookingForm);
+      formData.append("cabin", selectedCabin.textContent.trim());
+      const response = await fetch(formspreeEndpoint, {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" }
+      });
+
+      if (!response.ok) {
+        let errorMessage = "We couldn't send your request. Please try again in a moment.";
+        try {
+          const result = await response.json();
+          if (Array.isArray(result.errors) && result.errors.length) {
+            errorMessage = result.errors.map((error) => error.message).filter(Boolean).join(" ") || errorMessage;
+          }
+        } catch (_error) {
+          // Keep the helpful default message if Formspree doesn't return JSON.
+        }
+        throw new Error(errorMessage);
+      }
+
+      const guestName = bookingForm.elements.name.value.trim();
+      bookingMessage.textContent = `Thank you, ${guestName}. Your request has been sent — our team will be in touch.`;
+      showToast("Your Stillwood stay request has been sent.");
+      bookingForm.reset();
+      checkIn.min = today;
+      checkOut.min = today;
+    } catch (error) {
+      bookingMessage.textContent = error instanceof TypeError
+        ? "We couldn't connect to send your request. Please check your internet connection and try again."
+        : (error.message || "We couldn't send your request. Please try again in a moment.");
+    } finally {
+      isSubmittingBooking = false;
+      bookingSubmit.disabled = false;
+      bookingSubmit.textContent = originalSubmitLabel;
+    }
   });
 
   // Newsletter sign-up confirmation.
